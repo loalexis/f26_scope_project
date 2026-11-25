@@ -1,0 +1,22 @@
+# Dependencies and generated builds
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local credentials (keep the blank setup template)
+.env*
+!.env.example
+
+# Private journals, uploaded photos and OAuth tokens
+data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Machine files and logs
+.DS_Store
+*.log
