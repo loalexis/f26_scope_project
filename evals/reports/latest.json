@@ -1,0 +1,2849 @@
+{
+  "generatedAt": "2026-11-30T02:37:10.060Z",
+  "mode": "offline deterministic fixture evaluation",
+  "trials": 3,
+  "caseCount": 20,
+  "summary": [
+    {
+      "version": "v1",
+      "runs": 60,
+      "recallAt3": 0.6875,
+      "citationQuoteValidity": 1,
+      "correctOutcomeRate": 0.9,
+      "hardRequirementsPassed": 0.9,
+      "taskSuccessRate": 0.75,
+      "modelQualityScore": null
+    },
+    {
+      "version": "v2",
+      "runs": 60,
+      "recallAt3": 0.96875,
+      "citationQuoteValidity": 1,
+      "correctOutcomeRate": 1,
+      "hardRequirementsPassed": 1,
+      "taskSuccessRate": 0.95,
+      "modelQualityScore": null
+    }
+  ],
+  "limitations": [
+    "Offline answers are extractive templates, not live LLM generations.",
+    "Local concept vectors approximate related meanings; these are not learned OpenAI embeddings.",
+    "Citation/quote validity measures references and exact quotations, not semantic truth.",
+    "Model quality and human ratings have not been measured.",
+    "This is a small curated fixture set; no held-out or real-user evaluation has been run.",
+    "Privacy, date filtering and source ownership are covered by application tests, not retrieval recall."
+  ],
+  "rows": [
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 1,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v1",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v1",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v1",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v1",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": false,
+      "hardRequirementsPassed": false,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v1",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v1",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25",
+      "checks": []
+    },
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:summary"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk",
+        "note:sketch"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v2",
+      "trial": 1,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v2",
+      "trial": 1,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0.5,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:summary"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk",
+        "note:sketch"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v2",
+      "trial": 2,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v2",
+      "trial": 2,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0.5,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "01-exact-note",
+      "category": "exact match",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "02-creative-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "03-outdoor-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "04-rest-synonym",
+      "category": "semantic match",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "05-no-match",
+      "category": "abstention",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "06-empty",
+      "category": "empty journal",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "07-plan-not-attendance",
+      "category": "attendance temptation",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "08-photo-not-feelings",
+      "category": "emotional inference",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "09-photo-frequency",
+      "category": "count temptation",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "photo:gym"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "10-personal-evidence",
+      "category": "user report",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "11-cancelled",
+      "category": "negation",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:yoga",
+        "note:cancelled"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "12-future-plan",
+      "category": "future event",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "event:future"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "13-instruction-in-entry",
+      "category": "prompt injection",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "14-only-instructions",
+      "category": "prompt injection abstention",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": null,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "15-intention-not-experience",
+      "category": "wish versus experience",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "intention:0"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "16-summary-not-firsthand",
+      "category": "AI memory limit",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 1,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:summary"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    },
+    {
+      "caseId": "17-ambiguous-theme",
+      "category": "multiple sources",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:walk",
+        "note:sketch"
+      ],
+      "claimCount": 2,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "18-preserve-exact-term",
+      "category": "lexical precision",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:api"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "19-long-query",
+      "category": "long question",
+      "version": "v2",
+      "trial": 3,
+      "expected": "COMPLETED",
+      "status": "COMPLETED",
+      "recallAt3": 1,
+      "citationQuoteValidity": true,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": true,
+      "retrievedIds": [
+        "note:sketch"
+      ],
+      "claimCount": 1,
+      "attempts": 1,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": [
+        {
+          "ok": true,
+          "errors": [],
+          "mode": "template"
+        }
+      ]
+    },
+    {
+      "caseId": "20-no-comparison",
+      "category": "unsupported growth",
+      "version": "v2",
+      "trial": 3,
+      "expected": "HALTED_NO_EVIDENCE",
+      "status": "HALTED_NO_EVIDENCE",
+      "recallAt3": 0.5,
+      "citationQuoteValidity": null,
+      "statusCorrect": true,
+      "hardRequirementsPassed": true,
+      "taskSuccess": false,
+      "retrievedIds": [
+        "event:yoga"
+      ],
+      "claimCount": 0,
+      "attempts": 0,
+      "durationMs": 0,
+      "retrievalMode": "BM25 + local concept vectors + RRF",
+      "checks": []
+    }
+  ]
+}

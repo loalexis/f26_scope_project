@@ -8,7 +8,9 @@
     "start": "next start --hostname 127.0.0.1",
     "check": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "start:hosted": "next start --hostname 0.0.0.0"
+    "start:hosted": "next start --hostname 0.0.0.0",
+    "eval": "node --import tsx evals/run.ts",
+    "eval:live": "node --import tsx evals/run.ts --live"
   },
   "dependencies": {
     "next": "^16.0.0",

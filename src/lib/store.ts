@@ -1,10 +1,11 @@
+import type { JournalAnswer } from './journal/types';
 import type { MonthlyRecap } from './recap-types';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, chmodSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 export type Proposal = { id:string; title:string; start:string; end:string; timezone:string; status:'pending'|'approved'|'done'|'declined'; eventId?:string; feedback?:string };
-export type State = { intentions:string[]; photos:{id:string;url:string;caption:string}[]; reflections:{id:string;period:string;text:string;source:string;kind?:'daily'|'monthly'|'yearly';note?:string}[]; proposals:Proposal[]; messages:{role:'user'|'assistant';content:string;period?:string;view?:string}[]; events:{id:string;summary:string;start:string;end:string}[]; tokens?:{access_token:string;refresh_token?:string;expires_at:number}; oauthState?:string; reviewDay:number; due?:boolean; trace:string[]; revision?:number;recaps?:MonthlyRecap[] };
+export type State = { intentions:string[]; photos:{id:string;url:string;caption:string;description?:string}[]; reflections:{id:string;period:string;text:string;source:string;kind?:'daily'|'monthly'|'yearly';note?:string}[]; proposals:Proposal[]; messages:{role:'user'|'assistant';content:string;period?:string;view?:string}[]; events:{id:string;summary:string;start:string;end:string}[]; tokens?:{access_token:string;refresh_token?:string;expires_at:number}; oauthState?:string; reviewDay:number; due?:boolean; trace:string[]; revision?:number;recaps?:MonthlyRecap[];journalAnswers?:JournalAnswer[] };
 const dir=process.env.RETROSCOPE_DATA_DIR||'./data'; mkdirSync(dir,{recursive:true,mode:0o700});
 export const db=new DatabaseSync(path.join(dir,'retroscope.sqlite')); chmodSync(path.join(dir,'retroscope.sqlite'),0o600);
 db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;');

@@ -1,0 +1,8 @@
+import type {MonthlyRecap,RecapDraft} from '../recap-types';
+import type {EvidenceSource,EvidenceClaim} from './types';
+export function recapSources(s:MonthlyRecap['sources'],period:string):EvidenceSource[]{return [...s.events.map(e=>({id:'event:'+e.id,kind:'calendar_plan' as const,title:e.summary,text:e.summary,date:e.start.slice(0,10)})),...s.notes.map(n=>({id:'note:'+n.id,kind:n.userAuthored?'user_report' as const:'ai_summary' as const,title:n.userAuthored?'Your saved note':'Earlier reflection / AI context',text:n.text,date:n.period})),...s.photos.map(p=>({id:'photo:'+p.id,kind:p.description?'photo_observation' as const:'photo_caption' as const,title:p.description?'Selected photo description':'Selected photo caption',text:p.description||p.caption,date:null,photoId:p.id})),...s.intentions.map((text,i)=>({id:'intention:'+i,kind:'intention' as const,title:'Saved intention',text,date:null}))];}
+export function recapClaims(draft:RecapDraft,sources:EvidenceSource[]):EvidenceClaim[]{
+ const context=sources.slice(0,8).map(s=>({sourceId:s.id,quote:s.text.slice(0,300)}));
+ return [{id:'cover',text:draft.title+'\n'+draft.intro,kind:'theme',citations:context},...draft.chapters.map((c,i)=>({id:'chapter-'+i,text:c.title+'\n'+c.body,kind:'theme' as const,citations:c.citations||[]})),{id:'closing',text:draft.question+'\n'+draft.closing,kind:'theme',citations:context}];
+}
+export function addSampleCitations(draft:RecapDraft,sources:EvidenceSource[]):RecapDraft{return {...draft,chapters:draft.chapters.map(c=>({...c,citations:c.sourceIds.slice(0,8).map(sourceId=>({sourceId,quote:sources.find(s=>s.id===sourceId)?.text.slice(0,300)||''}))}))};}
